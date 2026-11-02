@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia — a historical research desk on Sarvam APIs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="brand">
+      <span class="brand__mark">Historia</span>
+      <span class="brand__sub">research desk · sarvam-only</span>
+    </div>
+    <div class="topbar__right">
+      <span class="status" id="status"><span class="status__dot"></span><span id="status-text">checking…</span></span>
+      <button class="ghost-btn" id="method-btn">Method</button>
+    </div>
+  </div>
+</header>
+
+<!-- method drawer -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__inner">
+    <button class="drawer__close" id="drawer-close" aria-label="Close">×</button>
+    <h2>How this desk works</h2>
+    <p class="drawer__lead">
+      Six stages, every cognitive step a Sarvam call. Nothing is inferred by the
+      interface itself.
+    </p>
+    <ol class="method-list">
+      <li><b>Brief.</b> <code>sarvam-105b</code> scopes the question into a research brief and names the most likely distortion risk.</li>
+      <li><b>Select.</b> The same model picks sources from the public-domain corpus that actually bear on the question.</li>
+      <li><b>Translate.</b> <code>sarvam-translate:v1</code> renders each fragment into English, plus a second target language when you ask for one — a cheap cross-check that exposes source-layer errors.</li>
+      <li><b>Review.</b> The Administrator checks grammar, mood, person and register against the source, then assigns every claim an evidence tier.</li>
+      <li><b>Synthesise.</b> <code>sarvam-105b</code> writes the answer from the claim ledger only.</li>
+      <li><b>Localise.</b> The answer is translated into your language with <code>sarvam-translate:v1</code>.</li>
+    </ol>
+    <h3>The Administrator's four rules</h3>
+    <ul class="method-list">
+      <li><b>Consensus is a prior, not a verdict.</b> Widely available knowledge may say <i>unlikely</i>; it may not say <i>false</i>.</li>
+      <li><b>Hostile transmission caps a claim's weight</b>, however many modern books repeat it.</li>
+      <li><b>Quarantine, never deletion.</b> Scarce contrary evidence is surfaced, not resolved.</li>
+      <li><b>Repetition is not corroboration.</b> Derivative retellings de-duplicate to one witness.</li>
+    </ul>
+    <p class="drawer__note">
+      Honest limits: Sanskrit is one of the weaker languages for the translator, so
+      every Sanskrit claim needs a human. The tiers are a model's judgement, not a
+      measurement — the ledger exists so a person can catch it being wrong.
+    </p>
+  </div>
+</div>
+
+<main class="shell">
+
+  <!-- ── sidebar ─────────────────────────────────────────── -->
+  <aside class="side">
+    <form id="form" class="card">
+      <label class="field-label" for="query">Research question</label>
+      <textarea id="query" name="query" rows="4" placeholder="Did the Cārvāka school actually teach crude hedonism?" required>Did the Cārvāka school actually teach crude hedonism?</textarea>
+
+      <details class="adv">
+        <summary>Add your own source</summary>
+        <label class="field-label field-label--sm" for="user_text">Text</label>
+        <textarea id="user_text" name="user_text" rows="4" placeholder="Paste a passage, transcription or translation…"></textarea>
+        <label class="field-label field-label--sm" for="user_lang">Its language</label>
+        <select id="user_lang" name="user_lang">
+          <option value="sa-IN">Sanskrit</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="mr-IN">Marathi</option>
+          <option value="ta-IN">Tamil</option>
+          <option value="te-IN">Telugu</option>
+          <option value="bn-IN">Bengali</option>
+          <option value="gu-IN">Gujarati</option>
+          <option value="kn-IN">Kannada</option>
+          <option value="ml-IN">Malayalam</option>
+          <option value="pa-IN">Punjabi</option>
+          <option value="od-IN">Odia</option>
+          <option value="ur-IN">Urdu</option>
+        </select>
+      </details>
+
+      <label class="field-label field-label--sm" for="output_lang">Answer in</label>
+      <select id="output_lang" name="output_lang">
+        <option value="en-IN">English</option>
+        <option value="hi-IN">हिन्दी — Hindi</option>
+        <option value="mr-IN">मराठी — Marathi</option>
+        <option value="bn-IN">বাংলা — Bengali</option>
+        <option value="gu-IN">ગુજરાતી — Gujarati</option>
+        <option value="kn-IN">ಕನ್ನಡ — Kannada</option>
+        <option value="ml-IN">മലയാളം — Malayalam</option>
+        <option value="od-IN">ଓଡ଼ିଆ — Odia</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ — Punjabi</option>
+        <option value="ta-IN">தமிழ் — Tamil</option>
+        <option value="te-IN">తెలుగు — Telugu</option>
+        <option value="ur-IN">اردو — Urdu</option>
+        <option value="ne-IN">नेपाली — Nepali</option>
+        <option value="sa-IN">संस्कृतम् — Sanskrit</option>
+      </select>
+
+      <details class="adv" id="key-box">
+        <summary>API key</summary>
+        <p class="hint">Set <code>SARVAM_API_KEY</code> on the server and this stays empty. If you paste a key here it is held in this tab's session storage and sent per request — never written to disk.</p>
+        <input type="password" id="api_key" placeholder="sk_…" autocomplete="off">
+      </details>
+
+      <button type="submit" class="submit" id="submit">Run the desk</button>
+    </form>
+
+    <div class="card stages-card">
+      <div class="field-label field-label--sm">Pipeline</div>
+      <ol class="stages" id="stages">
+        <li data-stage="brief"><span class="stages__dot"></span><span class="stages__name">Brief</span><span class="stages__detail"></span></li>
+        <li data-stage="select"><span class="stages__dot"></span><span class="stages__name">Select</span><span class="stages__detail"></span></li>
+        <li data-stage="translate"><span class="stages__dot"></span><span class="stages__name">Translate</span><span class="stages__detail"></span></li>
+        <li data-stage="review"><span class="stages__dot"></span><span class="stages__name">Review</span><span class="stages__detail"></span></li>
+        <li data-stage="synthesise"><span class="stages__dot"></span><span class="stages__name">Synthesise</span><span class="stages__detail"></span></li>
+        <li data-stage="localise"><span class="stages__dot"></span><span class="stages__name">Localise</span><span class="stages__detail"></span></li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- ── results ─────────────────────────────────────────── -->
+  <section class="results" id="results">
+
+    <div class="empty" id="empty">
+      <div class="empty__mark">॥</div>
+      <h1>A research desk that will not flatten the fragment.</h1>
+      <p>
+        Ask a question about a period or a text. The desk scopes it, selects primary
+        sources, translates them with Sarvam's translation model, submits every claim
+        to an Administrator that resists the consensus, and writes you an answer with
+        its evidence tiers visible.
+      </p>
+      <div class="examples">
+        <button class="example" data-q="Did the Cārvāka school actually teach crude hedonism?">Did the Cārvākas actually teach crude hedonism?</button>
+        <button class="example" data-q="Is 'brahma satyaṃ jagan mithyā' really Śaṅkara's own formulation?">Is "brahma satyaṃ jagan mithyā" really Śaṅkara's?</button>
+        <button class="example" data-q="Does the Gītā's advice on action forbid concern for outcomes?">Does the Gītā forbid concern for outcomes?</button>
+        <button class="example" data-q="What does 'tat tvam asi' actually claim, and do all schools read it the same way?">What does "tat tvam asi" claim?</button>
+      </div>
+      <p class="empty__note" id="empty-note"></p>
+    </div>
+
+    <div id="output" hidden>
+
+      <!-- answer -->
+      <article class="answer card">
+        <div class="answer__head">
+          <span class="sec-label"><span class="dot"></span>The answer</span>
+          <span class="badge" id="demo-badge" hidden>demo run — no API key</span>
+        </div>
+        <p class="answer__text" id="answer-text"></p>
+        <div id="answer-translated-wrap" hidden>
+          <div class="rule-line"></div>
+          <span class="sec-label sec-label--sm"><span class="dot dot--sage"></span><span id="translated-label">Translated</span></span>
+          <p class="answer__text answer__text--translated" id="answer-translated"></p>
+        </div>
+        <div class="answer__meta" id="answer-meta"></div>
+      </article>
+
+      <!-- brief -->
+      <article class="card" id="brief-card" hidden>
+        <span class="sec-label"><span class="dot dot--ochre"></span>Brief</span>
+        <div class="brief-grid" id="brief-grid"></div>
+        <div class="trap" id="trap"></div>
+      </article>
+
+      <!-- ledger -->
+      <article class="card" id="ledger-card">
+        <div class="card__head">
+          <span class="sec-label"><span class="dot dot--sage"></span>Claim ledger</span>
+          <div class="filters" id="filters">
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="attested" aria-pressed="false">Attested</button>
+            <button data-filter="contested" aria-pressed="false">Contested</button>
+            <button data-filter="scarce" aria-pressed="false">Scarce</button>
+          </div>
+        </div>
+        <div id="ledger"></div>
+      </article>
+
+      <!-- findings -->
+      <article class="card" id="findings-card">
+        <span class="sec-label"><span class="dot dot--plum"></span>Administrator — translation review</span>
+        <div id="findings"></div>
+        <div class="audit" id="audit" hidden></div>
+      </article>
+
+      <!-- translations -->
+      <article class="card">
+        <span class="sec-label"><span class="dot"></span>Translations &amp; sources</span>
+        <div id="translations"></div>
+        <div class="gap" id="gap" hidden></div>
+      </article>
+
+      <footer class="result-foot">
+        <p>
+          Generated by Sarvam's translation and chat models. Every Sanskrit claim needs a
+          human reader before it is cited; the tiers are a judgement, not a measurement.
+        </p>
+      </footer>
+
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

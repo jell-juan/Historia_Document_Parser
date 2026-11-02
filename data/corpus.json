@@ -1,0 +1,203 @@
+{
+  "sources": [
+    {
+      "id": "carvaka-tattva",
+      "title": "Sarvadarśanasaṃgraha — summary of the Cārvāka metaphysics",
+      "text": "पृथिव्यापस्तेजोवायुरिति तत्त्वानि । तेषां समुदाये देहेन्द्रियार्थसंज्ञा । चैतन्यविशिष्टो देह एवात्मा ॥",
+      "language": "sa-IN",
+      "date": "14th century CE",
+      "tradition": "Vedāntin doxography (attributed to Mādhava/Sāyaṇa) — an opponent of the school it describes",
+      "transmission": "transmitted-by-opponents",
+      "tags": [
+        "carvaka",
+        "materialism",
+        "atman",
+        "elements",
+        "nastika"
+      ],
+      "notes": "The only continuous summary of Cārvāka metaphysics to survive. No Cārvāka base text or commentary is extant; everything known is quoted or paraphrased by opponents."
+    },
+    {
+      "id": "carvaka-ghee",
+      "title": "The 'borrow and drink ghee' verse, as transmitted by opponents",
+      "text": "यावज्जीवं सुखं जीवेदृणं कृत्वा घृतं पिबेत् । भस्मीभूतस्य देहस्य पुनरागमनं कुतः ॥",
+      "language": "sa-IN",
+      "date": "date of composition unknown; quoted in medieval doxographies",
+      "tradition": "quoted exclusively in works hostile to the Cārvāka",
+      "transmission": "transmitted-by-opponents",
+      "tags": [
+        "carvaka",
+        "hedonism",
+        "materialism",
+        "death",
+        "afterlife"
+      ],
+      "notes": "No authentic Cārvāka aphorism is cited in support of this verse. Its attribution has itself been the subject of a dedicated philological study."
+    },
+    {
+      "id": "gita-2-47",
+      "title": "Bhagavadgītā 2.47 — on action and its fruits",
+      "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+      "language": "sa-IN",
+      "date": "c. 2nd century BCE – 2nd century CE (disputed)",
+      "tradition": "epic / smṛti, transmitted inside the Mahābhārata",
+      "transmission": "mainstream",
+      "tags": [
+        "gita",
+        "karma",
+        "ethics",
+        "action",
+        "duty",
+        "bhakti"
+      ],
+      "notes": "Transmitted in multiple recensions with minor variants. Both its date and its authorship are live scholarly disputes."
+    },
+    {
+      "id": "chandogya-tat-tvam-asi",
+      "title": "Chāndogyopaniṣad — 'tat tvam asi', the instruction to Śvetaketu",
+      "text": "स आत्मा तत्त्वमसि श्वेतकेतो इति ॥",
+      "language": "sa-IN",
+      "date": "c. 8th–6th century BCE (disputed)",
+      "tradition": "Upaniṣadic, transmitted with Śāṅkara's commentary in the Advaita lineage",
+      "transmission": "mainstream, with a strong commentarial tradition",
+      "tags": [
+        "upanishad",
+        "atman",
+        "brahman",
+        "advaita",
+        "identity",
+        "identity of self"
+      ],
+      "notes": "One of the mahāvākyas. Its interpretation is a central point of division between Advaita, Viśiṣṭādvaita and Dvaita commentators — the words are stable, the reading is not."
+    },
+    {
+      "id": "brihadaranyaka-neti-neti",
+      "title": "Bṛhadāraṇyaka Upaniṣad — 'neti neti'",
+      "text": "अथात आदेशो नेति नेति ॥",
+      "language": "sa-IN",
+      "date": "c. 8th–6th century BCE (disputed)",
+      "tradition": "Upaniṣadic, Yājñavalkya dialogue",
+      "transmission": "mainstream",
+      "tags": [
+        "upanishad",
+        "brahman",
+        "negation",
+        "via negativa",
+        "atman"
+      ],
+      "notes": "The classical negative formulation. Commentators disagree on whether it is a definition by exclusion or a refusal of definition altogether."
+    },
+    {
+      "id": "vivekachudamani-brahma-satyam",
+      "title": "Vivekacūḍāmaṇi — 'brahma satyaṃ jagan mithyā'",
+      "text": "ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ॥",
+      "language": "sa-IN",
+      "date": "attributed to Śaṅkara (8th c. CE); authorship disputed, possibly much later",
+      "tradition": "Advaita Vedānta, attributed to Ādi Śaṅkara",
+      "transmission": "mainstream text, disputed attribution",
+      "tags": [
+        "advaita",
+        "maya",
+        "brahman",
+        "world",
+        "shankara",
+        "illusion"
+      ],
+      "notes": "A summary formula of Advaita widely quoted as Śaṅkara's own. Its attribution to Śaṅkara is doubted by many scholars, which matters when the verse is used as evidence of his doctrine."
+    }
+  ],
+  "languages": [
+    {
+      "code": "en-IN",
+      "label": "English"
+    },
+    {
+      "code": "hi-IN",
+      "label": "Hindi"
+    },
+    {
+      "code": "mr-IN",
+      "label": "Marathi"
+    },
+    {
+      "code": "bn-IN",
+      "label": "Bengali"
+    },
+    {
+      "code": "gu-IN",
+      "label": "Gujarati"
+    },
+    {
+      "code": "kn-IN",
+      "label": "Kannada"
+    },
+    {
+      "code": "ml-IN",
+      "label": "Malayalam"
+    },
+    {
+      "code": "od-IN",
+      "label": "Odia"
+    },
+    {
+      "code": "pa-IN",
+      "label": "Punjabi"
+    },
+    {
+      "code": "ta-IN",
+      "label": "Tamil"
+    },
+    {
+      "code": "te-IN",
+      "label": "Telugu"
+    },
+    {
+      "code": "as-IN",
+      "label": "Assamese"
+    },
+    {
+      "code": "ur-IN",
+      "label": "Urdu"
+    },
+    {
+      "code": "ne-IN",
+      "label": "Nepali"
+    },
+    {
+      "code": "sa-IN",
+      "label": "Sanskrit"
+    },
+    {
+      "code": "kok-IN",
+      "label": "Konkani"
+    },
+    {
+      "code": "mai-IN",
+      "label": "Maithili"
+    },
+    {
+      "code": "doi-IN",
+      "label": "Dogri"
+    },
+    {
+      "code": "sd-IN",
+      "label": "Sindhi"
+    },
+    {
+      "code": "ks-IN",
+      "label": "Kashmiri"
+    },
+    {
+      "code": "mni-IN",
+      "label": "Manipuri"
+    },
+    {
+      "code": "br-IN",
+      "label": "Bodo"
+    },
+    {
+      "code": "sat-IN",
+      "label": "Santali"
+    }
+  ]
+}
